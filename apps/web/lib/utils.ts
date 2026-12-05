@@ -56,3 +56,12 @@ export function localizedPath(locale: string, path = ''): string {
 export function absoluteUrl(locale: string, path = ''): string {
   return `${SITE_URL}${localizedPath(locale, path)}`;
 }
+
+/** The academy started teaching in August 2024. */
+const ACADEMY_START = { year: 2024, month: 8 };
+
+/** Whole years of experience since August 2024, computed at render time (ISR keeps it fresh). */
+export function academyYears(now: Date = new Date()): number {
+  const months = (now.getFullYear() - ACADEMY_START.year) * 12 + (now.getMonth() + 1 - ACADEMY_START.month);
+  return Math.max(1, Math.floor(months / 12));
+}

@@ -4,6 +4,7 @@ import ScriptTitle from '../ornament/ScriptTitle';
 import SketchIllustration from '../ornament/SketchIllustration';
 import WaveEdge from '../ornament/WaveEdge';
 import Reveal from '../ui/Reveal';
+import { academyYears } from '@/lib/utils';
 
 /**
  * FeaturesSection — "Why us": white (.theme-light) parchment section, centred script title, six features in a ruled grid
@@ -21,6 +22,7 @@ const FEATURES = [
 
 export default function FeaturesSection({ children }: { children?: React.ReactNode }) {
   const t = useTranslations('home');
+  const years = academyYears();
 
   return (
     <section id="academy" aria-labelledby="features-title" className="theme-light paper relative overflow-hidden pb-24 pt-20 sm:pb-28 sm:pt-24">
@@ -33,9 +35,7 @@ export default function FeaturesSection({ children }: { children?: React.ReactNo
               id="features-title"
               align="center"
               size="section"
-              eyebrow={t('features_eyebrow')}
               title={t('features_title')}
-              lead={t('features_lead')}
             />
           </Reveal>
 
@@ -46,8 +46,8 @@ export default function FeaturesSection({ children }: { children?: React.ReactNo
                   <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-[1.2rem] font-semibold leading-snug text-ink">{t(`f${n}_title`)}</h3>
-                  <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink-muted">{t(`f${n}_desc`)}</p>
+                  <h3 className="text-[1.2rem] font-semibold leading-snug text-ink">{t(`f${n}_title`, { years })}</h3>
+                  <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink-muted">{t(`f${n}_desc`, { years })}</p>
                 </div>
               </li>
             ))}

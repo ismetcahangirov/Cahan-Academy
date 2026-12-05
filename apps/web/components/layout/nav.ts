@@ -1,10 +1,10 @@
 // Shared navigation model for Header, MobileMenu and Footer (labels come from messages `nav.*`).
 export const NAV_LINKS = [
-  { href: '/courses', key: 'courses' },
-  { href: '/teachers', key: 'teachers' },
-  { href: '/blog', key: 'blog' },
   { href: '/about', key: 'about' },
   { href: '/contact', key: 'contact' },
+  { href: '/teachers', key: 'teachers' },
+  { href: '/courses', key: 'courses' },
+  { href: '/blog', key: 'blog' },
 ] as const;
 
 export const FOOTER_LINKS = [...NAV_LINKS, { href: '/faq', key: 'faq' }] as const;
