@@ -1187,7 +1187,7 @@ select.field {
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.11em;
-  color: var(--ink-muted);
+  color: #FFFFFF;
   font-size-adjust: none;
   transition: color var(--dur-1) var(--ease-silk);
 }
@@ -1201,10 +1201,6 @@ select.field {
   background-color: currentColor;
   transform: scaleX(0);
   transition: transform var(--dur-2) var(--ease-silk);
-}
-.nav-link:hover,
-.nav-link[aria-current="page"] {
-  color: var(--accent-text);
 }
 .nav-link:hover::after,
 .nav-link[aria-current="page"]::after {

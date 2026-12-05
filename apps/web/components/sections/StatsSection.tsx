@@ -3,6 +3,7 @@ import { Award, BookOpen, GraduationCap, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import CornerFlourish from '../ornament/CornerFlourish';
 import Reveal from '../ui/Reveal';
+import { academyYears } from '@/lib/utils';
 
 /**
  * StatsSection — four framed figures (serif lining numerals, small-caps labels). Static numbers render
@@ -14,16 +15,16 @@ const STATS = [
   { key: 'students', value: '1200+', icon: Users },
   { key: 'teachers', value: '45+', icon: GraduationCap },
   { key: 'courses', value: '30+', icon: BookOpen },
-  { key: 'years', value: '8', icon: Award },
 ] as const;
 
 export default function StatsSection({ bare = false, className }: { bare?: boolean; className?: string }) {
   const t = useTranslations('stats');
   const th = useTranslations('home');
+  const stats = [...STATS, { key: 'years', value: String(academyYears()), icon: Award }] as const;
 
   const grid = (
     <Reveal as="ul" stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-      {STATS.map(({ key, value, icon: Icon }) => (
+      {stats.map(({ key, value, icon: Icon }) => (
         <li key={key}>
           <div className="card-ornate relative flex h-full flex-col items-center px-3 py-6 text-center sm:py-8">
             <CornerFlourish corner="tl" className="absolute left-2.5 top-2.5 h-5 w-5" />

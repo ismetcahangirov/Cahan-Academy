@@ -4,7 +4,6 @@ import HeroSection from '@/components/sections/HeroSection';
 import StatsSection from '@/components/sections/StatsSection';
 import FeaturesSection from '@/components/sections/FeaturesSection';
 import LearningPath from '@/components/sections/LearningPath';
-import CoursesPreview from '@/components/sections/CoursesPreview';
 import TeachersPreview from '@/components/sections/TeachersPreview';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CTASection from '@/components/sections/CTASection';
@@ -61,7 +60,6 @@ export default async function HomePage({ params }: Props) {
         <StatsSection bare />
       </FeaturesSection>
       <LearningPath />
-      <CoursesPreview />
       <TeachersPreview />
       <TestimonialsSection items={testimonials} bottomFill="var(--paper-light)" />
       <CTASection contact={contact} />
