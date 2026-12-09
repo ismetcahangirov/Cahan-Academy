@@ -1,9 +1,9 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import CornerFlourish, { type Corner } from './CornerFlourish';
 
 /**
- * OrnateFrame — panel with thin border, inner hairline, soft inner glow and corner flourishes.
+ * OrnateFrame — the lace panel (satin framed by embroidered lace, see .card in globals.css); the lace has its own
+ * corner motifs, so `corners` / `cornerSize` are kept for the call sites but draw nothing now.
  * Use for hero panels, featured content, teacher portraits, certificates, summaries. For dense list
  * cards prefer <Card> (plain thin frame) — flourishes on every row get noisy.
  *
@@ -12,13 +12,6 @@ import CornerFlourish, { type Corner } from './CornerFlourish';
  * <OrnateFrame letter>…</OrnateFrame>  (a sheet of cotton writing paper: fine soft grain, lifted shadow — the CTA letter)
  * Props: as, corners 'all'|'diagonal'|'none', cornerSize (classes), paper (parchment fill), letter (letter paper), className.
  */
-const PLACES: Record<Corner, string> = {
-  tl: 'left-2.5 top-2.5',
-  tr: 'right-2.5 top-2.5',
-  bl: 'left-2.5 bottom-2.5',
-  br: 'right-2.5 bottom-2.5',
-};
-
 type OrnateFrameProps<T extends ElementType> = {
   as?: T;
   corners?: 'all' | 'diagonal' | 'none';
@@ -31,8 +24,8 @@ type OrnateFrameProps<T extends ElementType> = {
 
 export default function OrnateFrame<T extends ElementType = 'div'>({
   as,
-  corners = 'all',
-  cornerSize = 'h-7 w-7',
+  corners: _corners, // no effect any more, kept off the DOM
+  cornerSize: _cornerSize,
   paper = false,
   letter = false,
   className,
@@ -40,12 +33,8 @@ export default function OrnateFrame<T extends ElementType = 'div'>({
   ...rest
 }: OrnateFrameProps<T>) {
   const Tag: ElementType = as || 'div';
-  const list: Corner[] = corners === 'all' ? ['tl', 'tr', 'bl', 'br'] : corners === 'diagonal' ? ['tl', 'br'] : [];
   return (
     <Tag className={cn(letter ? 'letter-paper' : paper ? 'card-paper' : 'card-ornate', 'relative', className)} {...rest}>
-      {list.map((c) => (
-        <CornerFlourish key={c} corner={c} className={cn('absolute z-[1]', PLACES[c], cornerSize)} />
-      ))}
       {children}
     </Tag>
   );

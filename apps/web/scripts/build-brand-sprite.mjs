@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds public/brand/sprite.svg (symbols: mark, logo, lockup, edelweiss) from components/brand/brandPaths.ts.
+// Builds public/brand/sprite.svg (symbols: mark, logo, lockup, edelweiss) from components/brand/brandPaths.ts,
+// plus public/ornaments/btn/edelweiss.svg (the logo's edelweiss alone, for the button mask).
 // The brand components reference it with <use href="/brand/sprite.svg#…">, so the ~11 KB edelweiss path is
 // downloaded once and cached instead of being inlined into every page (HTML + RSC payload) up to 17 times.
 //   node scripts/build-brand-sprite.mjs        (re-run whenever brandPaths.ts changes)
@@ -37,7 +38,7 @@ const symbols = [
 ].join('');
 const defs = `<defs>${[...ids].map(([d, id]) => `<path id="${id}" d="${d}"/>`).join('')}</defs>`;
 
-// Small ornaments that repeat many times per page (corner flourish, divider flourish, edelweiss glyph).
+// Small ornaments that repeat many times per page (corner flourish).
 // Same geometry as the inline versions in components/ornament/* (kept there for the one-shot draw mode);
 // change both together.
 const NS = 'vector-effect="non-scaling-stroke"';
@@ -50,21 +51,19 @@ const ornaments =
   `<path ${NS} d="M10 10C15.5 15.5 21.5 17 24.4 13.8C26.4 11.6 24.4 8.6 22 10.2"/>` +
   `<circle cx="9" cy="9" r="1.8" fill="currentColor" stroke="none"/>` +
   `<circle cx="28" cy="7.2" r="0.9" fill="currentColor" stroke="none"/>` +
-  `<circle cx="7.2" cy="28" r="0.9" fill="currentColor" stroke="none"/></symbol>` +
-  `<symbol id="orn-flourish" viewBox="0 0 120 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" overflow="visible">` +
-  `<path ${NS} d="M1 8C30 8 55 8 74 8"/>` +
-  `<path ${NS} d="M74 8C86 8 90 2.5 97 2.8C103 3 104.5 9 100 10.2C96.5 11 94.5 7.2 97.5 6"/>` +
-  `<path ${NS} d="M74 8C86 8 90 13.5 97 13.2C103 13 104.5 7 100 5.8C96.5 5 94.5 8.8 97.5 10"/>` +
-  `<path ${NS} d="M105 8H117"/>` +
-  `<circle cx="1.5" cy="8" r="1.1" fill="currentColor" stroke="none"/></symbol>` +
-  `<symbol id="orn-glyph" viewBox="-12 -12 24 24" fill="currentColor">` +
-  [0, 90, 180, 270].map((a) => `<path d="M0-2.6C1.6-4.8 2-8.1 0-11.6C-2-8.1-1.6-4.8 0-2.6Z" transform="rotate(${a})"/>`).join('') +
-  [45, 135, 225, 315].map((a) => `<path d="M0-2.6C1.3-4.2 1.6-6.4 0-8.9C-1.6-6.4-1.3-4.2 0-2.6Z" transform="rotate(${a})"/>`).join('') +
-  `<path fill-rule="evenodd" d="M0-2.9a2.9 2.9 0 1 1 0 5.8a2.9 2.9 0 1 1 0-5.8ZM0-1.8a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6Z"/>` +
-  `<circle r="0.9"/></symbol>`;
+  `<circle cx="7.2" cy="28" r="0.9" fill="currentColor" stroke="none"/></symbol>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg">${defs}${symbols}${ornaments}</svg>\n`;
 
 const out = join(here, '../public/brand/sprite.svg');
 writeFileSync(out, svg);
 console.log(`wrote ${out} (${(svg.length / 1024).toFixed(1)} KB)`);
+
+// The logo's edelweiss as a standalone file: .btn uses it as a CSS mask (a mask cannot point into a sprite symbol).
+const edel = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${geo.EDELWEISS.viewBox}">${geo.EDELWEISS.paths
+  .map((p) => `<path d="${p.d}"${p.transform ? ` transform="${p.transform}"` : ''}/>`)
+  .join('')}</svg>
+`;
+const edelOut = join(here, '../public/ornaments/btn/edelweiss.svg');
+writeFileSync(edelOut, edel);
+console.log(`wrote ${edelOut} (${(edel.length / 1024).toFixed(1)} KB)`);

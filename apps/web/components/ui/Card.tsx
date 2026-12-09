@@ -1,15 +1,11 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import CornerFlourish from '../ornament/CornerFlourish';
 
 /**
  * Card — the content container. Server-component friendly.
  *
- * variant:
- *   'plain'     thin frame, white / wine-black surface — lists, table wrappers, forms (default)
- *   'ornate'    + inner hairline, inner glow, two corner flourishes — highlights, summaries
- *   'paper'     parchment fill + texture — reading content, forms
- *   'featured'  ornate — the ONE item to notice per view
+ * Every variant is the lace card (satin framed by embroidered lace, see .card in globals.css); the variant names stay
+ * for the call sites: 'plain' (default), 'ornate', 'paper', 'featured'.
  * hover: lift on hover (transform only) for clickable cards; as: element/component (e.g. Link).
  *
  * <Card className="p-5">…</Card>
@@ -43,12 +39,6 @@ export default function Card<T extends ElementType = 'div'>({
   const Tag: ElementType = as || 'div';
   return (
     <Tag className={cn(VARIANT[variant] || VARIANT.plain, hover && 'card-hover', className)} {...rest}>
-      {(variant === 'ornate' || variant === 'featured') && (
-        <>
-          <CornerFlourish corner="tl" className="absolute left-2.5 top-2.5 z-[1] h-6 w-6" />
-          <CornerFlourish corner="br" className="absolute bottom-2.5 right-2.5 z-[1] h-6 w-6" />
-        </>
-      )}
       {children}
     </Tag>
   );

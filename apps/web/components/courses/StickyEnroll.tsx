@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { buttonClass } from '@/components/ui/Button';
 
@@ -75,7 +74,6 @@ export default function StickyEnroll({
         </div>
         <a href={href} tabIndex={show ? undefined : -1} className={buttonClass({ size: 'md' })}>
           {label}
-          <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true" />
         </a>
       </div>
     </div>
