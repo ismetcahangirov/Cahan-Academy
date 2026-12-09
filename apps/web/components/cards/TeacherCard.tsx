@@ -3,7 +3,6 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { sketchFor } from '@/lib/media';
-import CornerFlourish from '../ornament/CornerFlourish';
 import { EdelweissGlyph } from '../ornament/Edelweiss';
 import CoverImage from './CoverImage';
 
@@ -28,8 +27,6 @@ export default function TeacherCard({
     <article
       className={cn('card-ornate card-hover group relative flex h-full flex-col items-center p-3 pb-5 text-center sm:p-5 sm:pb-6', className)}
     >
-      <CornerFlourish corner="bl" className="absolute bottom-2.5 left-2.5 hidden h-6 w-6 sm:block" />
-      <CornerFlourish corner="br" className="absolute bottom-2.5 right-2.5 hidden h-6 w-6 sm:block" />
 
       <CoverImage
         src={teacher.image}

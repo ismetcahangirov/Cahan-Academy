@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { GraduationCap, Lightbulb, Sprout } from 'lucide-react';
-import { CornerFlourish, ScriptTitle } from '@/components/ornament';
+import { ScriptTitle } from '@/components/ornament';
 import Reveal from '@/components/ui/Reveal';
 
 /**
@@ -26,8 +26,6 @@ export default function ValuesSection() {
           {VALUES.map(({ key, mark, icon: Icon }) => (
             <li key={key}>
               <article className="card-ornate relative flex h-full flex-col items-center px-6 pb-8 pt-7 text-center">
-                <CornerFlourish corner="tl" className="absolute left-2.5 top-2.5 h-5 w-5" />
-                <CornerFlourish corner="tr" className="absolute right-2.5 top-2.5 h-5 w-5" />
                 <span className="time-italic text-[1.05rem] text-ink-muted">{mark}</span>
                 <span className="mt-3 flex h-14 w-14 items-center justify-center rounded-full border border-line-strong bg-paper">
                   <Icon size={24} strokeWidth={1.4} className="text-ornament" aria-hidden="true" />

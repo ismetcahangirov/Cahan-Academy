@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Award, BookOpen, GraduationCap, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import CornerFlourish from '../ornament/CornerFlourish';
 import Reveal from '../ui/Reveal';
 import { academyYears } from '@/lib/utils';
 
@@ -27,8 +26,6 @@ export default function StatsSection({ bare = false, className }: { bare?: boole
       {stats.map(({ key, value, icon: Icon }) => (
         <li key={key}>
           <div className="card-ornate relative flex h-full flex-col items-center px-3 py-6 text-center sm:py-8">
-            <CornerFlourish corner="tl" className="absolute left-2.5 top-2.5 h-5 w-5" />
-            <CornerFlourish corner="br" className="absolute bottom-2.5 right-2.5 h-5 w-5" />
             <Icon size={22} strokeWidth={1.4} className="text-ornament" aria-hidden="true" />
             <p className="num mt-3 text-[2.4rem] font-medium leading-none text-accent-text sm:text-[3rem]">{value}</p>
             <p className="sc mt-2 text-[0.82rem] text-ink-muted sm:text-[0.9rem]">{t(key)}</p>

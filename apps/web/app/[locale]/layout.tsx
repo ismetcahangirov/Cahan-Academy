@@ -7,6 +7,7 @@ import { fontVariables } from '@/lib/fonts';
 import { SITE_URL } from '@/lib/utils';
 import CookieConsent from '@/components/ui/CookieConsent';
 import RevealObserver from '@/components/ui/RevealObserver';
+import LaceSize from '@/components/ornament/LaceSize';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
           {children}
           <CookieConsent />
           <RevealObserver />
+          <LaceSize />
         </NextIntlClientProvider>
       </body>
     </html>

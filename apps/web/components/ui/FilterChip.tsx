@@ -27,15 +27,7 @@ export default function FilterChip({
     <button
       type="button"
       aria-pressed={pressed}
-      className={cn(
-        'sc inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[0.8rem] leading-none',
-        'transition-[background-color,border-color,color] duration-150',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]',
-        pressed
-          ? 'border-accent bg-accent text-accent-fg dark:border-line-strong'
-          : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
-        className
-      )}
+      className={cn('btn btn-sm shrink-0 gap-1.5', pressed ? 'btn-primary' : 'btn-outline', className)}
       {...rest}
     >
       {icon}
