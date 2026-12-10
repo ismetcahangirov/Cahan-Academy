@@ -625,7 +625,7 @@ html::-webkit-scrollbar-thumb:hover,
  * scallop tips, which at the sheet's edges sit at y 506 (= 34cqw below the sheet's top at y 118). */
 .envelope-cta {
   container-type: inline-size;
-  max-width: 46rem;
+  max-width: 41.5rem; /* ~10% under the first 46rem */
 }
 .envelope {
   position: relative;
