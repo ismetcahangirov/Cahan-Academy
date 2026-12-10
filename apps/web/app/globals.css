@@ -622,7 +622,7 @@ html::-webkit-scrollbar-thumb:hover,
 /* The closing letter (components/sections/CTASection.tsx): an open burgundy lace envelope, a sheet of white letter
  * paper between its back (back.webp) and its front pocket (front.webp). Every size is a share of the envelope's
  * width (cqw), measured on the 1141 x 1023 art: the sheet spans x 217–925 and its text must end above the V's
- * scallop tips, which at the sheet's edges sit at y 506 (= 34cqw below the sheet's top at y 118). */
+ * scallop tips, which at the sheet's edges sit at y 506 (= 29cqw below the sheet's top at y 174). */
 .envelope-cta {
   container-type: inline-size;
   max-width: 46rem;
@@ -649,7 +649,7 @@ html::-webkit-scrollbar-thumb:hover,
   position: absolute;
   left: 19%;
   width: 62%;
-  top: 11.5%;
+  top: 17%;
   bottom: 14%;
   border-radius: 2px;
   background: #ffffff url("/ornaments/letter-paper.webp");
@@ -665,7 +665,7 @@ html::-webkit-scrollbar-thumb:hover,
 }
 .env-content {
   display: flex;
-  height: 32cqw;
+  height: 27.5cqw;
   flex-direction: column;
   align-items: center;
   justify-content: center;
