@@ -655,8 +655,8 @@ html::-webkit-scrollbar-thumb:hover,
   background: #ffffff url("/ornaments/letter-paper.webp");
   background-size: 512px 512px;
   box-shadow:
-    0 1px 2px rgba(23, 0, 4, 0.22),
-    0 16px 30px -14px rgba(23, 0, 4, 0.45);
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 16px 30px -14px rgba(92, 0, 14, 0.5);
   transition: transform 1.1s var(--ease-silk) 0.25s;
 }
 /* the sheet rises out of the envelope as the block scrolls in (Reveal: .is-pending until it is in view) */
