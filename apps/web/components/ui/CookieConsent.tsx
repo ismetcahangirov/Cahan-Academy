@@ -38,7 +38,8 @@ export default function CookieConsent() {
     <section
       role="region"
       aria-labelledby="cookie-title"
-      className="orn-rise fixed inset-x-3 bottom-3 z-[70] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
+      // theme-light: blocks take the opposite tone of their section, so the floating banner stays a wine block on every page
+      className="theme-light orn-rise fixed inset-x-3 bottom-3 z-[70] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
     >
       <div className="card-ornate relative p-5 pr-12 sm:p-6 sm:pr-12">
         <button
