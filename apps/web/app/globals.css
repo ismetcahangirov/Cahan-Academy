@@ -619,6 +619,101 @@ html::-webkit-scrollbar-thumb:hover,
   background-size: 512px 512px;
 }
 
+/* The closing letter (components/sections/CTASection.tsx): an open burgundy lace envelope, a sheet of white letter
+ * paper between its back (back.webp) and its front pocket (front.webp). Every size is a share of the envelope's
+ * width (cqw), measured on the 1141 x 1023 art: the sheet spans x 217–925 and its text must end above the V's
+ * scallop tips, which at the sheet's edges sit at y 506 (= 34cqw below the sheet's top at y 118). */
+.envelope-cta {
+  container-type: inline-size;
+  max-width: 46rem;
+}
+.envelope {
+  position: relative;
+  aspect-ratio: 1141 / 1023;
+}
+.envelope > img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.env-back {
+  top: 0;
+}
+.env-front {
+  bottom: 0;
+}
+.env-sheet {
+  position: absolute;
+  left: 19%;
+  width: 62%;
+  top: 11.5%;
+  bottom: 14%;
+  border-radius: 2px;
+  background: #ffffff url("/ornaments/letter-paper.webp");
+  background-size: 512px 512px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 16px 30px -14px rgba(92, 0, 14, 0.5);
+  transition: transform 1.1s var(--ease-silk) 0.25s;
+}
+/* the sheet rises out of the envelope as the block scrolls in (Reveal: .is-pending until it is in view) */
+.reveal.is-pending .env-sheet {
+  transform: translateY(14%);
+}
+.env-content {
+  display: flex;
+  height: 32cqw;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7%;
+  text-align: center;
+}
+.env-eyebrow {
+  color: var(--ink-muted);
+  font-size: clamp(0.62rem, 1.6cqw, 0.8rem);
+}
+.env-title {
+  margin-top: 0.35em;
+  font-size: clamp(1.15rem, 5.6cqw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.env-rule {
+  display: block;
+  width: 78%;
+  height: 1px;
+  margin: 1.6cqw auto 0;
+  background: var(--accent-text);
+}
+.env-lead {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.env-lead-in {
+  display: none;
+  margin-top: 1.6cqw;
+  font-size: clamp(0.8rem, 2.15cqw, 1.05rem);
+}
+.env-lead-out {
+  margin: 1.5rem auto 0;
+  max-width: 30rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+/* wide enough for the lead to sit on the sheet */
+@container (min-width: 30rem) {
+  .env-lead-in {
+    display: block;
+  }
+  .env-lead-out {
+    display: none;
+  }
+}
+
 /* <EdelweissGlyph />: the logo flower with bolder lines (vector, public/ornaments/edelweiss-glyph.svg), in currentColor; drawn 40% past its box (layout unchanged)
  * so it reads next to text */
 .edel-glyph {
